@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Curso CCNA Gratuito — Santinfortec Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0C0A06;--bg2:#111009;--bg3:#18150E;--bg4:#1F1B11;
+  --or:#FF6B00;--or-lt:#FF8C35;--or-dim:rgba(255,107,0,.14);
+  --am:#FFB300;--am-dim:rgba(255,179,0,.12);
+  --gr:#00E87A;--gr-dim:rgba(0,232,122,.1);
+  --re:#FF4444;
+  --wh:#F5EFE6;--wh70:rgba(245,239,230,.7);--wh40:rgba(245,239,230,.4);
+  --wh15:rgba(245,239,230,.15);--wh08:rgba(245,239,230,.08);--wh04:rgba(245,239,230,.04);
+  --fh:'Syne',sans-serif;--fb:'DM Sans',sans-serif;--fm:'JetBrains Mono',monospace;
+  --sidebar:280px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--wh);font-family:var(--fb);overflow-x:hidden;line-height:1.65;font-size:15px}
+
+/* ── LAYOUT ── */
+.app{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar);flex-shrink:0;
+  background:var(--bg2);
+  border-right:1px solid var(--wh08);
+  position:fixed;top:0;left:0;bottom:0;
+  overflow-y:auto;z-index:100;
+  display:flex;flex-direction:column;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--wh15);border-radius:4px}
+
+.sb-logo{
+  padding:1.4rem 1.2rem 1rem;
+  border-bottom:1px solid var(--wh08);
+  display:flex;align-items:center;gap:.7rem;
+  text-decoration:none;
+  flex-shrink:0;
+}
+.sb-logo-ic{
+  width:34px;height:34px;border-radius:8px;
+  background:var(--or);display:flex;align-items:center;justify-content:center;
+  font-family:var(--fm);font-weight:600;font-size:.72rem;color:#000;flex-shrink:0;
+}
+.sb-logo-txt{font-family:var(--fh);font-size:.95rem;font-weight:800;color:var(--wh);line-height:1.1}
+.sb-logo-txt span{color:var(--or);font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:block}
+
+.sb-prog{
+  padding:1rem 1.2rem;
+  border-bottom:1px solid var(--wh08);
+  flex-shrink:0;
+}
+.sb-prog-label{font-size:.68rem;color:var(--wh40);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.sb-prog-bar{height:4px;background:var(--wh08);border-radius:100px;overflow:hidden;margin-bottom:.4rem}
+.sb-prog-fill{height:100%;background:linear-gradient(90deg,var(--or),var(--am));border-radius:100px;transition:width .5s ease}
+.sb-prog-txt{font-size:.72rem;color:var(--wh40)}
+.sb-prog-txt span{color:var(--or);font-weight:600}
+
+.sb-nav{flex:1;padding:.8rem 0}
+.sb-section{margin-bottom:.3rem}
+.sb-section-title{
+  padding:.4rem 1.2rem;
+  font-size:.62rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--wh40);
+}
+.sb-item{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.6rem 1.2rem;cursor:pointer;
+  font-size:.82rem;color:var(--wh70);
+  transition:background .15s,color .15s;
+  border-left:2px solid transparent;
+  user-select:none;
+}
+.sb-item:hover{background:var(--wh04);color:var(--wh)}
+.sb-item.active{background:var(--or-dim);border-left-color:var(--or);color:var(--wh)}
+.sb-item.done{color:var(--wh40)}
+.sb-item.locked{opacity:.4;cursor:not-allowed}
+.sb-ic{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:.68rem;
+  border:1.5px solid var(--wh15);color:transparent;
+  transition:background .2s,border-color .2s;
+}
+.sb-item.done .sb-ic{background:var(--gr);border-color:var(--gr);color:#000}
+.sb-item.active .sb-ic{background:var(--or);border-color:var(--or);color:#000}
+.sb-item-num{font-family:var(--fm);font-size:.65rem;color:inherit;opacity:.5}
+
+.sb-cta{
+  padding:1rem 1.2rem;border-top:1px solid var(--wh08);flex-shrink:0;
+}
+.sb-cta-box{
+  background:linear-gradient(135deg,rgba(255,107,0,.18),rgba(255,179,0,.1));
+  border:1px solid rgba(255,107,0,.3);
+  border-radius:10px;padding:1rem;text-align:center;
+}
+.sb-cta-box p{font-size:.75rem;color:var(--wh70);margin-bottom:.7rem;line-height:1.5}
+.sb-cta-btn{
+  display:block;width:100%;
+  background:var(--or);color:#000;
+  font-family:var(--fh);font-weight:800;font-size:.78rem;
+  padding:.55rem;border-radius:6px;text-decoration:none;
+  transition:background .2s;
+}
+.sb-cta-btn:hover{background:var(--or-lt)}
+
+/* ── CONTEÚDO ── */
+.content{
+  margin-left:var(--sidebar);flex:1;
+  padding:3rem 4rem;
+  max-width:860px;
+}
+
+/* ── TOPBAR MOBILE ── */
+.mobile-top{
+  display:none;position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(12,10,6,.95);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--wh08);
+  padding:.8rem 1.2rem;
+  align-items:center;justify-content:space-between;gap:1rem;
+}
+.menu-btn{
+  background:none;border:1px solid var(--wh15);color:var(--wh);
+  border-radius:6px;padding:.4rem .7rem;cursor:pointer;font-size:1rem;
+}
+
+/* ── AULA ── */
+.lesson{display:none}
+.lesson.active-lesson{display:block}
+
+.lesson-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--or-dim);border:1px solid rgba(255,107,0,.25);
+  color:var(--or-lt);font-size:.68rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:.3rem .8rem;border-radius:4px;margin-bottom:1.2rem;
+}
+.lesson-title{
+  font-family:var(--fh);font-size:clamp(1.8rem,3vw,2.5rem);
+  font-weight:800;letter-spacing:-.035em;line-height:1.08;
+  margin-bottom:1rem;
+}
+.lesson-title em{font-style:normal;color:var(--or)}
+
+.lesson-intro{
+  font-size:1.05rem;color:var(--wh70);line-height:1.8;
+  border-left:3px solid var(--or);padding-left:1.2rem;
+  margin-bottom:2.5rem;
+}
+
+/* ── BLOCOS DE CONTEÚDO ── */
+.lesson h2{
+  font-family:var(--fh);font-size:1.35rem;font-weight:800;
+  letter-spacing:-.02em;margin:2.5rem 0 .9rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.lesson h2::before{
+  content:'';width:4px;height:1.2em;border-radius:2px;
+  background:var(--or);flex-shrink:0;display:block;
+}
+.lesson h3{
+  font-family:var(--fh);font-size:1.05rem;font-weight:700;
+  margin:1.8rem 0 .6rem;color:var(--am);
+}
+
+.lesson p{font-size:.92rem;color:var(--wh70);line-height:1.8;margin-bottom:1rem}
+.lesson p strong{color:var(--wh);font-weight:600}
+
+.lesson ul,.lesson ol{
+  margin:.5rem 0 1.2rem 0;padding-left:1.2rem;
+  font-size:.9rem;color:var(--wh70);line-height:1.85;
+}
+.lesson ul li,.lesson ol li{margin-bottom:.3rem}
+.lesson ul{list-style:none;padding-left:0}
+.lesson ul li::before{content:'▸ ';color:var(--or);font-weight:700}
+
+/* ── CALLOUTS ── */
+.callout{
+  border-radius:10px;padding:1rem 1.2rem;
+  margin:1.5rem 0;font-size:.88rem;line-height:1.75;
+}
+.callout-tip{background:var(--or-dim);border:1px solid rgba(255,107,0,.25);color:var(--wh70)}
+.callout-tip::before{content:'💡 Dica  ';font-weight:700;color:var(--or-lt)}
+.callout-warn{background:rgba(255,68,68,.08);border:1px solid rgba(255,68,68,.2);color:var(--wh70)}
+.callout-warn::before{content:'⚠️ Atenção  ';font-weight:700;color:#FF8888}
+.callout-info{background:var(--am-dim);border:1px solid rgba(255,179,0,.2);color:var(--wh70)}
+.callout-info::before{content:'📌 Nota  ';font-weight:700;color:var(--am)}
+.callout-lab{background:var(--gr-dim);border:1px solid rgba(0,232,122,.2);color:var(--wh70)}
+.callout-lab::before{content:'🧪 Laboratório  ';font-weight:700;color:var(--gr)}
+
+/* ── TABELAS ── */
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:10px;border:1px solid var(--wh08)}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+thead{background:var(--bg4)}
+th{padding:.75rem 1rem;text-align:left;font-family:var(--fh);font-weight:700;font-size:.78rem;color:var(--or);letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--wh08)}
+td{padding:.65rem 1rem;color:var(--wh70);border-bottom:1px solid var(--wh04)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--wh04)}
+
+/* ── CÓDIGO ── */
+.code-block{
+  background:#050503;border:1px solid var(--wh08);border-radius:10px;
+  overflow:hidden;margin:1.2rem 0;
+}
+.code-block-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.5rem .9rem;background:#0A0907;border-bottom:1px solid var(--wh08);
+}
+.code-lang{font-family:var(--fm);font-size:.65rem;color:var(--or);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.code-copy{
+  background:none;border:1px solid var(--wh15);color:var(--wh40);
+  font-family:var(--fm);font-size:.65rem;padding:.2rem .6rem;border-radius:4px;cursor:pointer;
+  transition:color .2s,border-color .2s;
+}
+.code-copy:hover{color:var(--wh);border-color:var(--wh40)}
+pre{padding:1rem;overflow-x:auto;font-family:var(--fm);font-size:.8rem;line-height:1.7;color:#D4C8B0}
+pre .cmd{color:var(--am)}
+pre .out{color:rgba(245,239,230,.45)}
+pre .ok{color:var(--gr)}
+pre .co{color:rgba(245,239,230,.28);font-style:italic}
+pre .hi{color:var(--or)}
+
+/* ── IP CALC INTERATIVO ── */
+.ipcalc{
+  background:var(--bg3);border:1px solid var(--wh08);
+  border-radius:12px;padding:1.4rem;margin:1.5rem 0;
+}
+.ipcalc h4{font-family:var(--fh);font-weight:800;font-size:.95rem;margin-bottom:1rem;color:var(--am)}
+.ipcalc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem}
+.ipcalc label{font-size:.75rem;color:var(--wh40);display:block;margin-bottom:.3rem;font-weight:600}
+.ipcalc input{
+  width:100%;background:var(--bg2);border:1px solid var(--wh15);
+  border-radius:7px;color:var(--wh);font-family:var(--fm);font-size:.85rem;
+  padding:.55rem .8rem;outline:none;transition:border-color .2s;
+}
+.ipcalc input:focus{border-color:var(--or)}
+.ipcalc-btn{
+  background:var(--or);color:#000;font-family:var(--fh);font-weight:800;
+  font-size:.82rem;padding:.55rem 1.2rem;border-radius:6px;border:none;cursor:pointer;
+  transition:background .2s;
+}
+.ipcalc-btn:hover{background:var(--or-lt)}
+.ipcalc-result{
+  margin-top:1rem;padding:.9rem;background:var(--bg2);border-radius:8px;
+  font-family:var(--fm);font-size:.8rem;line-height:1.9;display:none;
+}
+.ipcalc-result.show{display:block}
+.ipcalc-result .rl{color:var(--wh40);display:inline-block;width:160px}
+.ipcalc-result .rv{color:var(--or)}
+
+/* ── QUIZ ── */
+.quiz-box{
+  background:var(--bg3);border:1px solid var(--wh08);
+  border-radius:12px;padding:1.4rem;margin:2rem 0;
+}
+.quiz-header{
+  display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem;
+}
+.quiz-badge{
+  background:var(--or-dim);border:1px solid rgba(255,107,0,.25);
+  color:var(--or);font-size:.65rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:.2rem .6rem;border-radius:4px;
+}
+.quiz-q{font-size:.95rem;font-weight:600;color:var(--wh);margin-bottom:1rem;line-height:1.5}
+.quiz-opts{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
+.quiz-opt{
+  display:flex;align-items:flex-start;gap:.75rem;
+  padding:.75rem .9rem;border-radius:8px;cursor:pointer;
+  border:1px solid var(--wh08);background:var(--wh04);
+  font-size:.86rem;color:var(--wh70);line-height:1.5;
+  transition:border-color .2s,background .2s,color .2s;
+  user-select:none;
+}
+.quiz-opt:hover{border-color:rgba(255,107,0,.3);background:var(--or-dim);color:var(--wh)}
+.quiz-opt.selected{border-color:var(--or);background:var(--or-dim);color:var(--wh)}
+.quiz-opt.correct{border-color:var(--gr);background:var(--gr-dim);color:var(--wh);cursor:default}
+.quiz-opt.wrong{border-color:var(--re);background:rgba(255,68,68,.08);color:var(--wh70);cursor:default}
+.quiz-opt.disabled{cursor:default}
+.opt-letter{
+  width:22px;height:22px;border-radius:50%;border:1.5px solid var(--wh15);
+  display:flex;align-items:center;justify-content:center;font-family:var(--fm);
+  font-size:.68rem;font-weight:600;flex-shrink:0;color:var(--wh40);
+  transition:background .2s,border-color .2s,color .2s;
+}
+.quiz-opt.selected .opt-letter{background:var(--or);border-color:var(--or);color:#000}
+.quiz-opt.correct .opt-letter{background:var(--gr);border-color:var(--gr);color:#000}
+.quiz-opt.wrong   .opt-letter{background:var(--re);border-color:var(--re);color:#fff}
+.quiz-confirm{
+  background:var(--or);color:#000;font-family:var(--fh);font-weight:800;
+  font-size:.82rem;padding:.55rem 1.3rem;border-radius:6px;border:none;cursor:pointer;
+  transition:background .2s,opacity .2s;
+}
+.quiz-confirm:disabled{opacity:.4;cursor:not-allowed}
+.quiz-confirm:not(:disabled):hover{background:var(--or-lt)}
+.quiz-feedback{
+  margin-top:.9rem;padding:.8rem 1rem;border-radius:8px;
+  font-size:.84rem;line-height:1.6;display:none;
+}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:var(--gr-dim);border:1px solid rgba(0,232,122,.2);color:var(--gr)}
+.quiz-feedback.nok{background:rgba(255,68,68,.08);border:1px solid rgba(255,68,68,.2);color:#FF8888}
+
+/* ── DIAGRAMA SVG INLINE ── */
+.diagram{
+  background:var(--bg3);border:1px solid var(--wh08);border-radius:12px;
+  padding:1.2rem;margin:1.5rem 0;overflow-x:auto;text-align:center;
+}
+.diagram-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--wh40);margin-bottom:1rem}
+
+/* ── PROGRESSO AULA ── */
+.lesson-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:3rem;padding-top:2rem;border-top:1px solid var(--wh08);
+  flex-wrap:wrap;gap:1rem;
+}
+.btn-nav{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.65rem 1.3rem;border-radius:7px;font-weight:600;font-size:.85rem;
+  cursor:pointer;border:none;transition:background .2s,transform .15s;text-decoration:none;
+}
+.btn-prev{background:var(--wh08);color:var(--wh70)}
+.btn-prev:hover{background:var(--wh15);color:var(--wh);transform:translateX(-2px)}
+.btn-next{background:var(--or);color:#000}
+.btn-next:hover{background:var(--or-lt);transform:translateX(2px)}
+.btn-complete{background:var(--gr);color:#000;font-family:var(--fh);font-weight:800}
+.btn-complete:hover{background:#33EDAB}
+
+/* ── MODAL CTA FINAL ── */
+.modal-ov{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(5,4,2,.9);backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:1.5rem;
+}
+.modal-ov.open{display:flex}
+.modal-box{
+  background:var(--bg3);border:1px solid rgba(255,107,0,.35);
+  border-radius:18px;padding:2.8rem;max-width:500px;width:100%;
+  position:relative;text-align:center;
+  box-shadow:0 28px 80px rgba(0,0,0,.7),0 0 80px rgba(255,107,0,.08);
+  animation:popIn .35s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.88) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  background:none;border:none;color:var(--wh40);font-size:1.3rem;cursor:pointer;
+}
+.modal-icon{font-size:3rem;margin-bottom:1rem}
+.modal-title{font-family:var(--fh);font-size:1.8rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.7rem;line-height:1.1}
+.modal-sub{font-size:.92rem;color:var(--wh70);line-height:1.7;margin-bottom:1.8rem}
+.modal-feats{
+  display:grid;grid-template-columns:1fr 1fr;gap:.6rem;
+  margin-bottom:1.8rem;text-align:left;
+}
+.modal-feat{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.8rem;color:var(--wh70);
+  background:var(--wh04);border-radius:6px;padding:.5rem .7rem;
+}
+.modal-feat::before{content:'✓';color:var(--or);font-weight:800;flex-shrink:0}
+.modal-cta{
+  display:block;width:100%;background:var(--or);color:#000;
+  font-family:var(--fh);font-weight:800;font-size:1.05rem;
+  padding:1rem;border-radius:8px;text-decoration:none;
+  transition:background .2s,box-shadow .2s;
+  box-shadow:0 0 40px rgba(255,107,0,.3);
+}
+.modal-cta:hover{background:var(--or-lt);box-shadow:0 0 60px rgba(255,107,0,.5)}
+.modal-nota{font-size:.72rem;color:var(--wh40);margin-top:.8rem}
+
+/* ── TELA DE BOAS-VINDAS ── */
+#welcome{
+  display:flex;align-items:center;justify-content:center;min-height:80vh;
+  flex-direction:column;text-align:center;padding:2rem;
+}
+.welcome-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--or-dim);border:1px solid rgba(255,107,0,.25);
+  color:var(--or-lt);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:.35rem .9rem;border-radius:4px;margin-bottom:1.5rem;
+}
+.welcome-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--or);animation:pdot 2s infinite}
+@keyframes pdot{0%,100%{opacity:1}50%{opacity:.3}}
+#welcome h1{font-family:var(--fh);font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:1.2rem}
+#welcome h1 em{font-style:normal;color:var(--or)}
+#welcome p{font-size:1.05rem;color:var(--wh70);max-width:540px;line-height:1.8;margin-bottom:2.2rem}
+.modulos-preview{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:.8rem;margin-bottom:2.5rem;max-width:700px;width:100%;
+}
+.modulo-pill{
+  background:var(--bg3);border:1px solid var(--wh08);border-radius:8px;
+  padding:.8rem;text-align:left;transition:border-color .2s;cursor:pointer;
+}
+.modulo-pill:hover{border-color:rgba(255,107,0,.3)}
+.mp-num{font-family:var(--fm);font-size:.62rem;color:var(--or);font-weight:600;margin-bottom:.3rem}
+.mp-txt{font-size:.78rem;font-weight:600;color:var(--wh);line-height:1.3}
+.btn-start{
+  display:inline-flex;align-items:center;gap:.55rem;
+  background:var(--or);color:#000;font-family:var(--fh);font-weight:800;font-size:1rem;
+  padding:.95rem 2.2rem;border-radius:7px;border:none;cursor:pointer;
+  box-shadow:0 0 40px rgba(255,107,0,.3);transition:background .2s,transform .15s,box-shadow .2s;
+}
+.btn-start:hover{background:var(--or-lt);transform:translateY(-2px);box-shadow:0 0 60px rgba(255,107,0,.5)}
+
+/* ── CERTIFICADO ── */
+#cert-screen{display:none;text-align:center;padding:3rem 1rem}
+.cert-card-full{
+  max-width:620px;margin:0 auto;
+  background:linear-gradient(135deg,#1A1100,#0C0A06);
+  border:2px solid rgba(255,107,0,.4);border-radius:20px;
+  padding:3rem 2.5rem;position:relative;overflow:hidden;
+}
+.cert-card-full::before{
+  content:'';position:absolute;top:0;left:10%;right:10%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--or),transparent);
+}
+.cert-card-full::after{
+  content:'';position:absolute;bottom:0;left:10%;right:10%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--am),transparent);
+}
+.cert-logo-big{font-family:var(--fh);font-size:1rem;font-weight:800;color:var(--or);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.cert-titulo{font-family:var(--fh);font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--wh40);margin-bottom:2rem}
+.cert-estrelas{font-size:2rem;margin-bottom:.5rem;letter-spacing:.3rem}
+.cert-nome{font-family:var(--fh);font-size:1.8rem;font-weight:800;color:var(--wh);margin-bottom:.3rem}
+.cert-nome-label{font-size:.75rem;color:var(--wh40);margin-bottom:1.5rem}
+.cert-curso{font-size:1.1rem;color:var(--am);font-weight:600;margin-bottom:.4rem}
+.cert-sub{font-size:.82rem;color:var(--wh40);margin-bottom:2rem}
+.cert-badges{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.cert-badge{text-align:center}
+.cert-badge-ic{font-size:1.5rem;display:block;margin-bottom:.3rem}
+.cert-badge-txt{font-size:.7rem;color:var(--wh40);font-weight:600}
+.cert-sign{font-size:.72rem;color:var(--wh40);border-top:1px solid var(--wh08);padding-top:1rem;margin-top:1rem}
+.btn-download{
+  margin-top:1.5rem;display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--or);color:#000;font-family:var(--fh);font-weight:800;
+  font-size:.88rem;padding:.75rem 1.8rem;border-radius:7px;border:none;cursor:pointer;
+  transition:background .2s;
+}
+.btn-download:hover{background:var(--or-lt)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--wh15);border-radius:4px}
+
+/* ── MOBILE ── */
+@media(max-width:820px){
+  :root{--sidebar:0px}
+  .sidebar{transform:translateX(-100%);width:280px;transition:transform .3s}
+  .sidebar.open{transform:translateX(0)}
+  .mobile-top{display:flex}
+  .content{margin-left:0;padding:5rem 1.3rem 2rem}
+  .ipcalc-grid{grid-template-columns:1fr}
+  .modal-feats{grid-template-columns:1fr}
+  .modulos-preview{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR MOBILE -->
+<div class="mobile-top" id="mobileTop">
+  <a href="#" style="display:flex;align-items:center;gap:.6rem;text-decoration:none">
+    <div class="sb-logo-ic">SF</div>
+    <span style="font-family:var(--fh);font-size:.9rem;font-weight:800;color:var(--wh)">Santinfortec <span style="color:var(--or)">Academy</span></span>
+  </a>
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <a href="#" class="sb-logo" onclick="goWelcome()">
+    <div class="sb-logo-ic">SF</div>
+    <div class="sb-logo-txt">Santinfortec Academy<span>Mini Curso CCNA</span></div>
+  </a>
+
+  <div class="sb-prog">
+    <div class="sb-prog-label">O teu progresso</div>
+    <div class="sb-prog-bar"><div class="sb-prog-fill" id="progBar" style="width:0%"></div></div>
+    <div class="sb-prog-txt"><span id="progTxt">0</span> de 5 módulos completos</div>
+  </div>
+
+  <nav class="sb-nav" id="sbNav">
+    <div class="sb-section">
+      <div class="sb-section-title">Introdução</div>
+      <div class="sb-item active" id="nav-0" onclick="goLesson(0)">
+        <div class="sb-ic" id="ic-0">▶</div>
+        <span>Boas-vindas ao curso</span>
+      </div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-title">Módulo 1 — Fundamentos</div>
+      <div class="sb-item" id="nav-1" onclick="goLesson(1)">
+        <div class="sb-ic" id="ic-1"><span class="sb-item-num">1</span></div>
+        <span>O que são Redes?</span>
+      </div>
+      <div class="sb-item" id="nav-2" onclick="goLesson(2)">
+        <div class="sb-ic" id="ic-2"><span class="sb-item-num">2</span></div>
+        <span>Modelo OSI &amp; TCP/IP</span>
+      </div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-title">Módulo 2 — Endereçamento</div>
+      <div class="sb-item" id="nav-3" onclick="goLesson(3)">
+        <div class="sb-ic" id="ic-3"><span class="sb-item-num">3</span></div>
+        <span>Endereçamento IPv4</span>
+      </div>
+      <div class="sb-item" id="nav-4" onclick="goLesson(4)">
+        <div class="sb-ic" id="ic-4"><span class="sb-item-num">4</span></div>
+        <span>Sub-redes (Subnetting)</span>
+      </div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-title">Módulo 3 — Cisco IOS</div>
+      <div class="sb-item" id="nav-5" onclick="goLesson(5)">
+        <div class="sb-ic" id="ic-5"><span class="sb-item-num">5</span></div>
+        <span>Configuração Básica IOS</span>
+      </div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-title">Conclusão</div>
+      <div class="sb-item" id="nav-6" onclick="goLesson(6)">
+        <div class="sb-ic" id="ic-6">🏆</div>
+        <span>Certificado &amp; Próximos Passos</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sb-cta">
+    <div class="sb-cta-box">
+      <p>Quer aprofundar? O curso completo tem <strong style="color:var(--or)">50+ labs</strong> e suporte directo.</p>
+      <a href="https://hotmart.com/SEU-LINK-AQUI" target="_blank" class="sb-cta-btn">Ver curso completo →</a>
+    </div>
+  </div>
+</aside>
+
+<!-- CONTEÚDO -->
+<main class="content">
+
+  <!-- ══ BOAS-VINDAS ══ -->
+  <div id="welcome">
+    <div class="welcome-badge"><span class="dot"></span>100 % Gratuito · PT-PT</div>
+    <h1>Mini Curso<br><em>CCNA 200-301</em><br>Fundamentos</h1>
+    <p>Aprende os conceitos essenciais de redes em 5 módulos práticos. No final tens acesso ao certificado de conclusão e uma base sólida para avançares para o exame oficial.</p>
+    <div class="modulos-preview">
+      <div class="modulo-pill" onclick="goLesson(1)"><div class="mp-num">Módulo 1</div><div class="mp-txt">Fundamentos de Redes</div></div>
+      <div class="modulo-pill" onclick="goLesson(2)"><div class="mp-num">Módulo 2</div><div class="mp-txt">Modelo OSI &amp; TCP/IP</div></div>
+      <div class="modulo-pill" onclick="goLesson(3)"><div class="mp-num">Módulo 3</div><div class="mp-txt">Endereçamento IPv4</div></div>
+      <div class="modulo-pill" onclick="goLesson(4)"><div class="mp-num">Módulo 4</div><div class="mp-txt">Subnetting</div></div>
+      <div class="modulo-pill" onclick="goLesson(5)"><div class="mp-num">Módulo 5</div><div class="mp-txt">Cisco IOS Básico</div></div>
+    </div>
+    <button class="btn-start" onclick="goLesson(1)">Começar agora →</button>
+  </div>
+
+  <!-- ══ AULA 1 ══ -->
+  <div class="lesson" id="lesson-1">
+    <div class="lesson-eyebrow">Módulo 1 · Aula 1</div>
+    <h1 class="lesson-title">O que são <em>Redes</em> Informáticas?</h1>
+    <p class="lesson-intro">Uma rede informática é um conjunto de dispositivos interligados que partilham recursos e comunicam entre si. Compreender esta base é o primeiro passo para o CCNA.</p>
+
+    <h2>Por que existem as redes?</h2>
+    <p>Antes das redes, cada computador era uma ilha. Se querias partilhar um ficheiro com um colega, tinhas de usar uma disquete — o chamado <strong>"sneakernet"</strong>. As redes surgiram para resolver este problema: permitir que múltiplos dispositivos comuniquem, partilhem ficheiros, impressoras e acedam à internet.</p>
+
+    <h2>Tipos de redes</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tipo</th><th>Nome Completo</th><th>Alcance</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:var(--or)">PAN</strong></td><td>Personal Area Network</td><td>~10 metros</td><td>Bluetooth, USB</td></tr>
+          <tr><td><strong style="color:var(--or)">LAN</strong></td><td>Local Area Network</td><td>Edifício / Campus</td><td>Rede de escritório</td></tr>
+          <tr><td><strong style="color:var(--or)">MAN</strong></td><td>Metropolitan Area Network</td><td>Cidade</td><td>Rede de câmara municipal</td></tr>
+          <tr><td><strong style="color:var(--or)">WAN</strong></td><td>Wide Area Network</td><td>País / Mundo</td><td>Internet, MPLS</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Componentes principais de uma rede</h2>
+    <ul>
+      <li><strong>Router</strong> — Liga redes diferentes entre si. É o dispositivo que encaminha o tráfego entre a tua casa e a internet.</li>
+      <li><strong>Switch</strong> — Liga dispositivos dentro da mesma rede (LAN). Opera na Camada 2 e usa endereços MAC.</li>
+      <li><strong>Hub</strong> — Versão primitiva do switch. Envia dados para TODOS os portos (obsoleto).</li>
+      <li><strong>Firewall</strong> — Protege a rede filtrando tráfego com base em regras de segurança.</li>
+      <li><strong>Access Point (AP)</strong> — Fornece conectividade sem fios (Wi-Fi) aos dispositivos.</li>
+      <li><strong>NIC (Network Interface Card)</strong> — Placa de rede em cada dispositivo, identificada por um endereço MAC único.</li>
+    </ul>
+
+    <div class="diagram">
+      <div class="diagram-title">Topologia típica de rede empresarial</div>
+      <svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" style="max-width:580px;width:100%">
+        <!-- Internet cloud -->
+        <ellipse cx="310" cy="40" rx="70" ry="28" fill="none" stroke="rgba(245,239,230,.2)" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="310" y="45" text-anchor="middle" fill="rgba(245,239,230,.5)" font-family="DM Sans" font-size="12">Internet</text>
+        <!-- Router -->
+        <rect x="268" y="85" width="84" height="36" rx="8" fill="#1F1B11" stroke="#FF6B00" stroke-width="1.5"/>
+        <text x="310" y="108" text-anchor="middle" fill="#FF6B00" font-family="DM Sans" font-size="11" font-weight="600">Router</text>
+        <!-- linha internet → router -->
+        <line x1="310" y1="68" x2="310" y2="85" stroke="rgba(255,107,0,.4)" stroke-width="1.5"/>
+        <!-- Switch Core -->
+        <rect x="253" y="148" width="114" height="36" rx="8" fill="#1F1B11" stroke="#FFB300" stroke-width="1.5"/>
+        <text x="310" y="171" text-anchor="middle" fill="#FFB300" font-family="DM Sans" font-size="11" font-weight="600">Switch Core</text>
+        <!-- router → switch -->
+        <line x1="310" y1="121" x2="310" y2="148" stroke="rgba(255,179,0,.4)" stroke-width="1.5"/>
+        <!-- Switch acesso esquerdo -->
+        <rect x="80" y="210" width="110" height="34" rx="8" fill="#18150E" stroke="rgba(245,239,230,.2)" stroke-width="1"/>
+        <text x="135" y="232" text-anchor="middle" fill="rgba(245,239,230,.6)" font-family="DM Sans" font-size="10">Switch Acesso A</text>
+        <!-- Switch acesso direito -->
+        <rect x="430" y="210" width="110" height="34" rx="8" fill="#18150E" stroke="rgba(245,239,230,.2)" stroke-width="1"/>
+        <text x="485" y="232" text-anchor="middle" fill="rgba(245,239,230,.6)" font-family="DM Sans" font-size="10">Switch Acesso B</text>
+        <!-- Switch → switches acesso -->
+        <line x1="270" y1="175" x2="180" y2="210" stroke="rgba(245,239,230,.2)" stroke-width="1"/>
+        <line x1="350" y1="175" x2="440" y2="210" stroke="rgba(245,239,230,.2)" stroke-width="1"/>
+        <!-- PCs esquerda -->
+        <circle cx="80" cy="255" r="6" fill="rgba(245,239,230,.25)"/>
+        <circle cx="108" cy="255" r="6" fill="rgba(245,239,230,.25)"/>
+        <circle cx="136" cy="255" r="6" fill="rgba(245,239,230,.25)"/>
+        <line x1="80" y1="244" x2="80" y2="255" stroke="rgba(245,239,230,.2)" stroke-width="1"/>
+        <line x1="108" y1="244" x2="108" y2="255" stroke="rgba(245,239,230,.2)" stroke-width="1"/>
+        <line x1="136" y1="244" x2="136" y2="255" stroke="rgba(245,239,230,.2)" stroke-width="1"/>
+        <!-- PCs direita -->
+        <circle cx="440" cy="255" r="6" fill="rgba(245,239,230,.25)"/>
+        <circle cx="468" cy="255" r="6" fill="rgba(245,239,230,.25)"/>
+        <circle cx="496" cy="255" r="6" fill="rgba(245,239,230,.25)"/>
+        <line x1="440" y1="244" x2="440" y2="255" stroke="rgba(245,239,230,.2)" stroke-width="1"/>
+        <line x1="468" y1="244" x2="468" y2="255" stroke="rgba(245,239,230,.2)" stroke-width="1"/>
+        <line x1="496" y1="244" x2="496" y2="255" stroke="rgba(245,239,230,.2)" stroke-width="1"/>
+        <!-- AP -->
+        <rect x="283" y="210" width="54" height="30" rx="6" fill="#18150E" stroke="rgba(0,232,122,.3)" stroke-width="1"/>
+        <text x="310" y="230" text-anchor="middle" fill="rgba(0,232,122,.7)" font-family="DM Sans" font-size="9">AP Wi-Fi</text>
+        <line x1="310" y1="184" x2="310" y2="210" stroke="rgba(0,232,122,.3)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <h2>Meios de transmissão</h2>
+    <h3>Cablagem (com fio)</h3>
+    <ul>
+      <li><strong>Par entrelaçado (UTP/STP)</strong> — O cabo de rede mais comum. Categorias Cat5e (até 1Gbps), Cat6 (10Gbps em distâncias curtas), Cat6A (10Gbps).</li>
+      <li><strong>Fibra óptica</strong> — Transmite luz em vez de sinais eléctricos. Ideal para longas distâncias e alta velocidade. Monomodo (SM) e multimodo (MM).</li>
+      <li><strong>Coaxial</strong> — Usado em TV por cabo e redes legadas.</li>
+    </ul>
+    <h3>Sem fio (wireless)</h3>
+    <ul>
+      <li><strong>Wi-Fi (IEEE 802.11)</strong> — Padrão para redes sem fio locais. 802.11ac (Wi-Fi 5), 802.11ax (Wi-Fi 6).</li>
+      <li><strong>Bluetooth</strong> — Curto alcance, baixa potência.</li>
+      <li><strong>Celular (4G/5G)</strong> — Redes móveis de longa distância.</li>
+    </ul>
+
+    <div class="callout callout-tip">Para o exame CCNA, memoriza as categorias de cabos UTP e as suas velocidades máximas. É garantido que aparece uma ou duas questões sobre isto.</div>
+
+    <!-- QUIZ 1 -->
+    <div class="quiz-box" id="quiz-1">
+      <div class="quiz-header"><span class="quiz-badge">Quiz</span></div>
+      <div class="quiz-q">Qual é o dispositivo responsável por ligar redes diferentes entre si e encaminhar tráfego entre a LAN e a internet?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-1')"><span class="opt-letter">A</span>Switch gerido (Layer 2)</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-1')"><span class="opt-letter">B</span>Hub de 24 portos</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-1')" data-correct="true"><span class="opt-letter">C</span>Router</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-1')"><span class="opt-letter">D</span>Access Point Wi-Fi</div>
+      </div>
+      <button class="quiz-confirm" id="btn-quiz-1" onclick="confirmQuiz('quiz-1',1)" disabled>Confirmar resposta</button>
+      <div class="quiz-feedback" id="fb-quiz-1"></div>
+    </div>
+
+    <div class="lesson-nav">
+      <span></span>
+      <button class="btn-nav btn-next" onclick="completeAndNext(1,2)">Próxima aula →</button>
+    </div>
+  </div>
+
+  <!-- ══ AULA 2 ══ -->
+  <div class="lesson" id="lesson-2">
+    <div class="lesson-eyebrow">Módulo 1 · Aula 2</div>
+    <h1 class="lesson-title">Modelo <em>OSI</em> &amp; <em>TCP/IP</em></h1>
+    <p class="lesson-intro">Os modelos OSI e TCP/IP são a espinha dorsal de tudo o que acontece numa rede. Compreendê-los é fundamental para o CCNA e para diagnosticar problemas em redes reais.</p>
+
+    <h2>O Modelo OSI — 7 Camadas</h2>
+    <p>O modelo OSI (Open Systems Interconnection) foi criado pela ISO para padronizar a comunicação entre sistemas diferentes. Divide o processo de comunicação em <strong>7 camadas independentes</strong>.</p>
+
+    <div class="diagram">
+      <div class="diagram-title">Modelo OSI — 7 Camadas</div>
+      <svg viewBox="0 0 580 310" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+        <defs>
+          <linearGradient id="og" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#FF6B00" stop-opacity=".9"/><stop offset="100%" stop-color="#FFB300" stop-opacity=".8"/></linearGradient>
+        </defs>
+        <!-- camadas -->
+        <g font-family="DM Sans" font-size="11">
+          <!-- 7 Aplicação -->
+          <rect x="10" y="10" width="200" height="36" rx="6" fill="url(#og)"/>
+          <text x="110" y="33" text-anchor="middle" fill="#000" font-weight="700">7 — Aplicação</text>
+          <text x="370" y="33" fill="rgba(245,239,230,.7)" font-size="10">HTTP, FTP, DNS, SMTP, SNMP</text>
+          <!-- 6 Apresentação -->
+          <rect x="10" y="52" width="200" height="36" rx="6" fill="rgba(255,107,0,.65)"/>
+          <text x="110" y="75" text-anchor="middle" fill="#FFF" font-weight="700">6 — Apresentação</text>
+          <text x="370" y="75" fill="rgba(245,239,230,.7)" font-size="10">SSL/TLS, JPEG, MPEG, ASCII</text>
+          <!-- 5 Sessão -->
+          <rect x="10" y="94" width="200" height="36" rx="6" fill="rgba(255,107,0,.5)"/>
+          <text x="110" y="117" text-anchor="middle" fill="#FFF" font-weight="700">5 — Sessão</text>
+          <text x="370" y="117" fill="rgba(245,239,230,.7)" font-size="10">NetBIOS, PPTP, RPC</text>
+          <!-- 4 Transporte -->
+          <rect x="10" y="136" width="200" height="36" rx="6" fill="rgba(255,179,0,.55)"/>
+          <text x="110" y="159" text-anchor="middle" fill="#000" font-weight="700">4 — Transporte</text>
+          <text x="370" y="159" fill="rgba(245,239,230,.7)" font-size="10">TCP, UDP — Segmentos</text>
+          <!-- 3 Rede -->
+          <rect x="10" y="178" width="200" height="36" rx="6" fill="rgba(255,179,0,.4)"/>
+          <text x="110" y="201" text-anchor="middle" fill="#FFF" font-weight="700">3 — Rede</text>
+          <text x="370" y="201" fill="rgba(245,239,230,.7)" font-size="10">IP, ICMP, Routing — Pacotes</text>
+          <!-- 2 Ligação -->
+          <rect x="10" y="220" width="200" height="36" rx="6" fill="rgba(245,239,230,.12)"/>
+          <text x="110" y="243" text-anchor="middle" fill="rgba(245,239,230,.85)" font-weight="700">2 — Ligação de Dados</text>
+          <text x="370" y="243" fill="rgba(245,239,230,.7)" font-size="10">Ethernet, Wi-Fi, MAC — Frames</text>
+          <!-- 1 Física -->
+          <rect x="10" y="262" width="200" height="36" rx="6" fill="rgba(245,239,230,.07)"/>
+          <text x="110" y="285" text-anchor="middle" fill="rgba(245,239,230,.6)" font-weight="700">1 — Física</text>
+          <text x="370" y="285" fill="rgba(245,239,230,.7)" font-size="10">Cabos, hubs, sinais eléctricos/ópticos</text>
+          <!-- seta -->
+          <text x="230" y="155" fill="var(--or)" font-size="18">⇵</text>
+          <text x="225" y="175" fill="rgba(245,239,230,.3)" font-size="9">PDU</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout callout-info">Mnemónica para memorizar as camadas (de baixo para cima): <strong style="color:var(--am)">"Por Favor Não Tires Sempre Após Pagar"</strong> — Física, Ligação, Rede, Transporte, Sessão, Apresentação, Aplicação.</div>
+
+    <h2>O Modelo TCP/IP — 4 Camadas</h2>
+    <p>O modelo TCP/IP é o modelo prático usado na internet real. Simplifica o OSI para 4 camadas e é o que os protocolos de rede realmente implementam.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>TCP/IP</th><th>Equivalente OSI</th><th>Protocolos</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:var(--or)">Aplicação</strong></td><td>Camadas 5, 6, 7</td><td>HTTP, HTTPS, FTP, DNS, DHCP, SMTP</td></tr>
+          <tr><td><strong style="color:var(--or)">Transporte</strong></td><td>Camada 4</td><td>TCP (fiável), UDP (rápido)</td></tr>
+          <tr><td><strong style="color:var(--or)">Internet</strong></td><td>Camada 3</td><td>IP (v4/v6), ICMP, ARP</td></tr>
+          <tr><td><strong style="color:var(--or)">Acesso à Rede</strong></td><td>Camadas 1, 2</td><td>Ethernet, Wi-Fi, PPP</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>TCP vs UDP</h2>
+    <p>Na camada de Transporte, tens dois protocolos principais com características opostas:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Característica</th><th>TCP</th><th>UDP</th></tr></thead>
+        <tbody>
+          <tr><td>Fiabilidade</td><td>✅ Garantida (ACK)</td><td>❌ Sem garantia</td></tr>
+          <tr><td>Ordenação</td><td>✅ Dados ordenados</td><td>❌ Sem ordenação</td></tr>
+          <tr><td>Velocidade</td><td>Mais lento</td><td>✅ Muito rápido</td></tr>
+          <tr><td>Ligação</td><td>Orientado à ligação (3-way handshake)</td><td>Sem ligação</td></tr>
+          <tr><td>Uso típico</td><td>HTTP, FTP, SSH, Email</td><td>DNS, VoIP, Streaming, Gaming</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-tip">O 3-way handshake TCP é: SYN → SYN-ACK → ACK. No exame CCNA, é frequente aparecerem questões sobre este processo de estabelecimento de ligação.</div>
+
+    <!-- QUIZ 2 -->
+    <div class="quiz-box" id="quiz-2">
+      <div class="quiz-header"><span class="quiz-badge">Quiz</span></div>
+      <div class="quiz-q">Qual protocolo de transporte usarias para uma aplicação de VoIP (voz sobre IP), onde a velocidade é mais importante do que garantir a entrega de cada pacote?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-2')"><span class="opt-letter">A</span>TCP — porque é mais fiável</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-2')" data-correct="true"><span class="opt-letter">B</span>UDP — porque é mais rápido e sem overhead de confirmação</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-2')"><span class="opt-letter">C</span>ICMP — porque é usado para diagnóstico</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-2')"><span class="opt-letter">D</span>HTTP — porque é o protocolo da web</div>
+      </div>
+      <button class="quiz-confirm" id="btn-quiz-2" onclick="confirmQuiz('quiz-2',2)" disabled>Confirmar resposta</button>
+      <div class="quiz-feedback" id="fb-quiz-2"></div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn-nav btn-prev" onclick="goLesson(1)">← Anterior</button>
+      <button class="btn-nav btn-next" onclick="completeAndNext(2,3)">Próxima aula →</button>
+    </div>
+  </div>
+
+  <!-- ══ AULA 3 ══ -->
+  <div class="lesson" id="lesson-3">
+    <div class="lesson-eyebrow">Módulo 2 · Aula 3</div>
+    <h1 class="lesson-title">Endereçamento <em>IPv4</em></h1>
+    <p class="lesson-intro">Os endereços IP são a base de toda a comunicação numa rede. Sem os compreender, não consegues configurar, diagnosticar ou proteger uma rede. Este é um dos temas mais importantes do CCNA.</p>
+
+    <h2>Estrutura de um endereço IPv4</h2>
+    <p>Um endereço IPv4 é composto por <strong>32 bits</strong>, divididos em 4 octetos de 8 bits cada, representados em formato decimal com pontos.</p>
+
+    <div class="code-block">
+      <div class="code-block-top"><span class="code-lang">Exemplo</span></div>
+      <pre>Endereço:  <span class="hi">192.168.1.10</span>
+Em binário: <span class="out">11000000.10101000.00000001.00001010</span>
+            ├──────── ├──────── ├──────── └── Host
+            └── Rede (depende da máscara)</pre>
+    </div>
+
+    <h2>Classes de Endereços IPv4</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Classe</th><th>Intervalo 1º Octeto</th><th>Máscara Padrão</th><th>Uso</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:var(--or)">A</strong></td><td>1 – 126</td><td>/8 (255.0.0.0)</td><td>Redes muito grandes</td></tr>
+          <tr><td><strong style="color:var(--or)">B</strong></td><td>128 – 191</td><td>/16 (255.255.0.0)</td><td>Redes médias</td></tr>
+          <tr><td><strong style="color:var(--or)">C</strong></td><td>192 – 223</td><td>/24 (255.255.255.0)</td><td>Redes pequenas</td></tr>
+          <tr><td><strong style="color:var(--or)">D</strong></td><td>224 – 239</td><td>—</td><td>Multicast</td></tr>
+          <tr><td><strong style="color:var(--or)">E</strong></td><td>240 – 255</td><td>—</td><td>Reservado/Experimental</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Endereços Privados (RFC 1918)</h2>
+    <p>Estes intervalos são usados em redes internas e <strong>não são roteáveis na internet</strong>. Para comunicar para o exterior, usam-se mecanismos como o NAT.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Classe</th><th>Intervalo Privado</th><th>Exemplo de Uso</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>10.0.0.0 – 10.255.255.255</td><td>Grandes empresas, datacenters</td></tr>
+          <tr><td>B</td><td>172.16.0.0 – 172.31.255.255</td><td>Médias empresas</td></tr>
+          <tr><td>C</td><td>192.168.0.0 – 192.168.255.255</td><td>Redes domésticas, PMEs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-warn">O endereço 127.0.0.1 (loopback) é especial — representa o próprio dispositivo. Nunca pode ser atribuído a uma interface de rede.</div>
+
+    <h2>Calculadora de IP Interactiva</h2>
+    <p>Experimenta introduzir um endereço IP e uma máscara para ver os detalhes da rede calculados automaticamente:</p>
+
+    <div class="ipcalc">
+      <h4>🔢 Calculadora de Endereço IP</h4>
+      <div class="ipcalc-grid">
+        <div>
+          <label>Endereço IP</label>
+          <input type="text" id="calc-ip" placeholder="ex: 192.168.1.10" value="192.168.1.10">
+        </div>
+        <div>
+          <label>Máscara de Sub-rede</label>
+          <input type="text" id="calc-mask" placeholder="ex: 255.255.255.0" value="255.255.255.0">
+        </div>
+      </div>
+      <button class="ipcalc-btn" onclick="calcIP()">Calcular ↗</button>
+      <div class="ipcalc-result" id="calc-result"></div>
+    </div>
+
+    <!-- QUIZ 3 -->
+    <div class="quiz-box" id="quiz-3">
+      <div class="quiz-header"><span class="quiz-badge">Quiz</span></div>
+      <div class="quiz-q">O endereço 172.20.5.1 pertence a qual intervalo de endereços privados?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-3')"><span class="opt-letter">A</span>Classe A — 10.0.0.0/8</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-3')" data-correct="true"><span class="opt-letter">B</span>Classe B — 172.16.0.0 a 172.31.255.255</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-3')"><span class="opt-letter">C</span>Classe C — 192.168.0.0/16</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-3')"><span class="opt-letter">D</span>É um endereço público, roteável na internet</div>
+      </div>
+      <button class="quiz-confirm" id="btn-quiz-3" onclick="confirmQuiz('quiz-3',3)" disabled>Confirmar resposta</button>
+      <div class="quiz-feedback" id="fb-quiz-3"></div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn-nav btn-prev" onclick="goLesson(2)">← Anterior</button>
+      <button class="btn-nav btn-next" onclick="completeAndNext(3,4)">Próxima aula →</button>
+    </div>
+  </div>
+
+  <!-- ══ AULA 4 ══ -->
+  <div class="lesson" id="lesson-4">
+    <div class="lesson-eyebrow">Módulo 2 · Aula 4</div>
+    <h1 class="lesson-title">Sub-redes<br><em>Subnetting</em></h1>
+    <p class="lesson-intro">O subnetting é a divisão de uma rede em redes mais pequenas. É um dos temas mais temidos do CCNA — mas com o método certo, torna-se simples e lógico.</p>
+
+    <h2>Porquê fazer subnetting?</h2>
+    <ul>
+      <li><strong>Segmentação</strong> — Isola departamentos (ex: RH, TI, Produção) em redes separadas.</li>
+      <li><strong>Segurança</strong> — Limita a propagação de broadcasts e facilita a aplicação de ACLs.</li>
+      <li><strong>Eficiência</strong> — Evita o desperdício de endereços IP.</li>
+      <li><strong>Performance</strong> — Reduz o domínio de broadcast, diminuindo o tráfego desnecessário.</li>
+    </ul>
+
+    <h2>Notação CIDR</h2>
+    <p>O CIDR (Classless Inter-Domain Routing) usa um prefixo <strong>/n</strong> para indicar quantos bits pertencem à rede. É mais flexível do que as classes tradicionais.</p>
+
+    <div class="code-block">
+      <div class="code-block-top"><span class="code-lang">CIDR</span></div>
+      <pre><span class="hi">192.168.1.0/24</span>   → máscara 255.255.255.0 → 254 hosts
+<span class="hi">192.168.1.0/25</span>   → máscara 255.255.255.128 → 126 hosts
+<span class="hi">192.168.1.0/26</span>   → máscara 255.255.255.192 → 62 hosts
+<span class="hi">192.168.1.0/27</span>   → máscara 255.255.255.224 → 30 hosts
+<span class="hi">192.168.1.0/28</span>   → máscara 255.255.255.240 → 14 hosts
+<span class="hi">192.168.1.0/30</span>   → máscara 255.255.255.252 → 2 hosts  <span class="co">← links WAN</span></pre>
+    </div>
+
+    <h2>Fórmulas essenciais</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fórmula</th><th>Descrição</th><th>Exemplo (/24)</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:var(--or)">2ⁿ</strong></td><td>Nº de sub-redes (n = bits emprestados)</td><td>/24→/26: 2² = 4 sub-redes</td></tr>
+          <tr><td><strong style="color:var(--or)">2ʰ - 2</strong></td><td>Nº de hosts por sub-rede (h = bits de host)</td><td>/26: 2⁶-2 = 62 hosts</td></tr>
+          <tr><td><strong>Rede</strong></td><td>Primeiro endereço (todos os bits host a 0)</td><td>192.168.1.0</td></tr>
+          <tr><td><strong>Broadcast</strong></td><td>Último endereço (todos os bits host a 1)</td><td>192.168.1.63</td></tr>
+          <tr><td><strong>Hosts válidos</strong></td><td>Entre rede e broadcast (exclusive)</td><td>.1 a .62</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Exemplo prático passo a passo</h2>
+    <div class="callout callout-info">Problema: Tens a rede 192.168.10.0/24 e precisas de 4 sub-redes com pelo menos 50 hosts cada. Que máscara usas?</div>
+
+    <div class="code-block">
+      <div class="code-block-top"><span class="code-lang">Solução</span></div>
+      <pre><span class="co">Passo 1: Quantos bits de host precisas para 50 hosts?</span>
+   2⁶ - 2 = 62 hosts  ✅  (6 bits de host → /26)
+   2⁵ - 2 = 30 hosts  ❌  (insuficiente)
+
+<span class="co">Passo 2: Quantas sub-redes /26 cabem numa /24?</span>
+   Bits emprestados = 26 - 24 = 2 bits
+   2² = 4 sub-redes  ✅
+
+<span class="co">Passo 3: Listar as 4 sub-redes (block size = 256-192 = 64)</span>
+   <span class="ok">192.168.10.0/26</span>    hosts: .1 – .62    broadcast: .63
+   <span class="ok">192.168.10.64/26</span>   hosts: .65 – .126  broadcast: .127
+   <span class="ok">192.168.10.128/26</span>  hosts: .129 – .190 broadcast: .191
+   <span class="ok">192.168.10.192/26</span>  hosts: .193 – .254 broadcast: .255
+
+<span class="co">Máscara: 255.255.255.192  (/26)</span></pre>
+    </div>
+
+    <div class="callout callout-lab">No curso completo tens 50+ laboratórios em Packet Tracer onde praticas subnetting em cenários reais de empresas portuguesas — com switches, routers e configuração passo a passo.</div>
+
+    <!-- QUIZ 4 -->
+    <div class="quiz-box" id="quiz-4">
+      <div class="quiz-header"><span class="quiz-badge">Quiz</span></div>
+      <div class="quiz-q">Quantos hosts válidos (utilizáveis) tem uma sub-rede com prefixo /28?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-4')"><span class="opt-letter">A</span>16 hosts</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-4')" data-correct="true"><span class="opt-letter">B</span>14 hosts (2⁴ - 2)</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-4')"><span class="opt-letter">C</span>30 hosts</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-4')"><span class="opt-letter">D</span>28 hosts</div>
+      </div>
+      <button class="quiz-confirm" id="btn-quiz-4" onclick="confirmQuiz('quiz-4',4)" disabled>Confirmar resposta</button>
+      <div class="quiz-feedback" id="fb-quiz-4"></div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn-nav btn-prev" onclick="goLesson(3)">← Anterior</button>
+      <button class="btn-nav btn-next" onclick="completeAndNext(4,5)">Próxima aula →</button>
+    </div>
+  </div>
+
+  <!-- ══ AULA 5 ══ -->
+  <div class="lesson" id="lesson-5">
+    <div class="lesson-eyebrow">Módulo 3 · Aula 5</div>
+    <h1 class="lesson-title">Configuração Básica<br><em>Cisco IOS</em></h1>
+    <p class="lesson-intro">O Cisco IOS (Internetwork Operating System) é o sistema operativo que corre em routers e switches Cisco. Aprender a navegar nos seus modos e executar configurações básicas é obrigatório para o CCNA.</p>
+
+    <h2>Modos de operação do IOS</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Modo</th><th>Prompt</th><th>Acesso</th><th>O que podes fazer</th></tr></thead>
+        <tbody>
+          <tr><td>User EXEC</td><td><code style="color:var(--or)">Router&gt;</code></td><td>Acesso inicial</td><td>Comandos básicos de visualização (ping, traceroute)</td></tr>
+          <tr><td>Privilegiado</td><td><code style="color:var(--or)">Router#</code></td><td><code>enable</code></td><td>show, debug, copy, reload</td></tr>
+          <tr><td>Config. Global</td><td><code style="color:var(--or)">Router(config)#</code></td><td><code>configure terminal</code></td><td>Alterar hostname, senhas, interfaces</td></tr>
+          <tr><td>Config. Interface</td><td><code style="color:var(--or)">Router(config-if)#</code></td><td><code>interface g0/0</code></td><td>IP address, no shutdown</td></tr>
+          <tr><td>Config. Linha</td><td><code style="color:var(--or)">Router(config-line)#</code></td><td><code>line vty 0 4</code></td><td>Configurar Telnet/SSH, senhas de console</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Configuração inicial completa de um router</h2>
+    <div class="code-block">
+      <div class="code-block-top"><span class="code-lang">Cisco IOS</span><button class="code-copy" onclick="copyCode(this)">Copiar</button></div>
+      <pre><span class="co">! ── Entrar em modo privilegiado ──</span>
+Router> <span class="cmd">enable</span>
+Router# <span class="cmd">configure terminal</span>
+
+<span class="co">! ── Definir hostname ──</span>
+Router(config)# <span class="cmd">hostname SantinfortecR1</span>
+
+<span class="co">! ── Desactivar lookup DNS (evita delays) ──</span>
+SantinfortecR1(config)# <span class="cmd">no ip domain-lookup</span>
+
+<span class="co">! ── Password de enable (cifrada) ──</span>
+SantinfortecR1(config)# <span class="cmd">enable secret Cisco@2025</span>
+
+<span class="co">! ── Configurar banner MOTD ──</span>
+SantinfortecR1(config)# <span class="cmd">banner motd # Acesso restrito. Santinfortec Academy. #</span>
+
+<span class="co">! ── Configurar interface GigabitEthernet 0/0 ──</span>
+SantinfortecR1(config)# <span class="cmd">interface GigabitEthernet 0/0</span>
+SantinfortecR1(config-if)# <span class="cmd">description Link para LAN principal</span>
+SantinfortecR1(config-if)# <span class="cmd">ip address 192.168.1.1 255.255.255.0</span>
+SantinfortecR1(config-if)# <span class="cmd">no shutdown</span>
+<span class="ok">%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up</span>
+SantinfortecR1(config-if)# <span class="cmd">exit</span>
+
+<span class="co">! ── Configurar acesso SSH (VTY lines) ──</span>
+SantinfortecR1(config)# <span class="cmd">line vty 0 4</span>
+SantinfortecR1(config-line)# <span class="cmd">transport input ssh</span>
+SantinfortecR1(config-line)# <span class="cmd">login local</span>
+SantinfortecR1(config-line)# <span class="cmd">exit</span>
+
+<span class="co">! ── Criar utilizador para SSH ──</span>
+SantinfortecR1(config)# <span class="cmd">username admin secret Admin@Cisco</span>
+SantinfortecR1(config)# <span class="cmd">ip domain-name santinfortec.pt</span>
+SantinfortecR1(config)# <span class="cmd">crypto key generate rsa modulus 2048</span>
+
+<span class="co">! ── Gravar a configuração ──</span>
+SantinfortecR1(config)# <span class="cmd">end</span>
+SantinfortecR1# <span class="cmd">copy running-config startup-config</span>
+<span class="ok">Building configuration... [OK]</span></pre>
+    </div>
+
+    <h2>Comandos show essenciais para o exame</h2>
+    <div class="code-block">
+      <div class="code-block-top"><span class="code-lang">Verificação</span></div>
+      <pre><span class="co">! Ver configuração actual (RAM)</span>
+SantinfortecR1# <span class="cmd">show running-config</span>
+
+<span class="co">! Ver configuração gravada (NVRAM)</span>
+SantinfortecR1# <span class="cmd">show startup-config</span>
+
+<span class="co">! Estado resumido de todas as interfaces</span>
+SantinfortecR1# <span class="cmd">show ip interface brief</span>
+<span class="out">Interface         IP-Address     OK? Method Status   Protocol
+GigabitEthernet0/0 192.168.1.1  YES NVRAM  up       up</span>
+
+<span class="co">! Tabela de routing</span>
+SantinfortecR1# <span class="cmd">show ip route</span>
+
+<span class="co">! Informação detalhada sobre uma interface</span>
+SantinfortecR1# <span class="cmd">show interfaces GigabitEthernet 0/0</span>
+
+<span class="co">! Versão do IOS e informação do hardware</span>
+SantinfortecR1# <span class="cmd">show version</span>
+
+<span class="co">! Testar conectividade</span>
+SantinfortecR1# <span class="cmd">ping 192.168.1.10</span>
+<span class="ok">!!!!!  (5 exclamações = 100% sucesso)</span></pre>
+    </div>
+
+    <div class="callout callout-tip">No exame, o comando <code style="color:var(--am)">show ip interface brief</code> é o mais testado para diagnóstico de interfaces. Memoriza a saída e o significado de "up/up", "up/down" e "administratively down/down".</div>
+
+    <h2>Configuração básica de um Switch</h2>
+    <div class="code-block">
+      <div class="code-block-top"><span class="code-lang">Switch IOS</span></div>
+      <pre><span class="co">! Configurar IP de gestão no Switch (SVI)</span>
+Switch(config)# <span class="cmd">interface vlan 1</span>
+Switch(config-if)# <span class="cmd">ip address 192.168.1.10 255.255.255.0</span>
+Switch(config-if)# <span class="cmd">no shutdown</span>
+Switch(config-if)# <span class="cmd">exit</span>
+Switch(config)# <span class="cmd">ip default-gateway 192.168.1.1</span>
+
+<span class="co">! Configurar porta de acesso (modo access)</span>
+Switch(config)# <span class="cmd">interface FastEthernet 0/1</span>
+Switch(config-if)# <span class="cmd">switchport mode access</span>
+Switch(config-if)# <span class="cmd">switchport access vlan 10</span>
+Switch(config-if)# <span class="cmd">no shutdown</span>
+
+<span class="co">! Ver tabela MAC (endereços aprendidos)</span>
+Switch# <span class="cmd">show mac address-table</span></pre>
+    </div>
+
+    <div class="callout callout-lab">Este laboratório está disponível em Packet Tracer no curso completo. Vais configurar um router, dois switches e quatro PCs numa topologia real, com VLANs, routing entre VLANs e verificação completa de conectividade.</div>
+
+    <!-- QUIZ 5 -->
+    <div class="quiz-box" id="quiz-5">
+      <div class="quiz-header"><span class="quiz-badge">Quiz Final</span></div>
+      <div class="quiz-q">Qual é o comando correcto para gravar a configuração actual (running-config) de forma permanente no router Cisco, para que persista após um reinício?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-5')"><span class="opt-letter">A</span>write memory (ou simplesmente wr)</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-5')"><span class="opt-letter">B</span>save config running startup</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-5')" data-correct="true"><span class="opt-letter">C</span>copy running-config startup-config</div>
+        <div class="quiz-opt" onclick="selectOpt(this,'quiz-5')"><span class="opt-letter">D</span>A e C estão correctos — ambos fazem o mesmo</div>
+      </div>
+      <button class="quiz-confirm" id="btn-quiz-5" onclick="confirmQuiz('quiz-5',5)" disabled>Confirmar resposta</button>
+      <div class="quiz-feedback" id="fb-quiz-5"></div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn-nav btn-prev" onclick="goLesson(4)">← Anterior</button>
+      <button class="btn-nav btn-complete" onclick="completeAndNext(5,6)">Concluir curso 🏆</button>
+    </div>
+  </div>
+
+  <!-- ══ AULA 6 — CERTIFICADO ══ -->
+  <div class="lesson" id="lesson-6">
+    <div id="cert-screen">
+      <div style="margin-bottom:2rem">
+        <div class="lesson-eyebrow">Conclusão</div>
+        <h1 class="lesson-title">🎉 Parabéns!<br>Concluíste o<br><em>Mini Curso CCNA</em></h1>
+        <p style="color:var(--wh70);font-size:1rem;max-width:500px;margin:.8rem auto 0;line-height:1.75">Completaste todos os módulos do Mini Curso CCNA da Santinfortec Academy. Já tens uma base sólida para avançares para o curso completo e a certificação oficial.</p>
+      </div>
+
+      <div class="cert-card-full" id="certCard">
+        <div class="cert-logo-big">Santinfortec Academy</div>
+        <div class="cert-titulo">Certificado de Conclusão</div>
+        <div class="cert-estrelas">★★★★★</div>
+        <div class="cert-nome" id="certNome">Estudante CCNA</div>
+        <div class="cert-nome-label">concluiu com sucesso</div>
+        <div class="cert-curso">Mini Curso CCNA 200-301 — Fundamentos</div>
+        <div class="cert-sub">5 módulos · Quiz em cada aula · PT-PT</div>
+        <div class="cert-badges">
+          <div class="cert-badge"><span class="cert-badge-ic">🌐</span><div class="cert-badge-txt">Fundamentos<br>de Redes</div></div>
+          <div class="cert-badge"><span class="cert-badge-ic">🧱</span><div class="cert-badge-txt">Modelo OSI<br>&amp; TCP/IP</div></div>
+          <div class="cert-badge"><span class="cert-badge-ic">🔢</span><div class="cert-badge-txt">Endereçamento<br>IPv4</div></div>
+          <div class="cert-badge"><span class="cert-badge-ic">✂️</span><div class="cert-badge-txt">Subnetting<br>CIDR</div></div>
+          <div class="cert-badge"><span class="cert-badge-ic">⌨️</span><div class="cert-badge-txt">Cisco IOS<br>Básico</div></div>
+        </div>
+        <div class="cert-sign">Santinfortec Academy · <span id="certDate"></span> · santinfortec.pt</div>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn-download" onclick="imprimirCert()">🖨️ Imprimir / Guardar PDF</button>
+          <a href="https://hotmart.com/SEU-LINK-AQUI" target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;background:var(--or);color:#000;font-family:var(--fh);font-weight:800;font-size:.88rem;padding:.75rem 1.8rem;border-radius:7px;text-decoration:none;transition:background .2s">Ver curso completo →</a>
+        </div>
+      </div>
+
+      <!-- Próximos passos -->
+      <div style="max-width:560px;margin:3rem auto 0;text-align:left">
+        <h2 style="text-align:center">O que aprendeste vs. o que falta para o CCNA</h2>
+        <div class="table-wrap" style="margin-top:1.2rem">
+          <table>
+            <thead><tr><th>Tema</th><th>Mini Curso</th><th>Curso Completo</th></tr></thead>
+            <tbody>
+              <tr><td>Fundamentos de Redes</td><td>✅ Básico</td><td>✅ Aprofundado + Labs</td></tr>
+              <tr><td>Modelo OSI / TCP/IP</td><td>✅ Introdução</td><td>✅ Análise com Wireshark</td></tr>
+              <tr><td>Endereçamento IPv4/v6</td><td>✅ IPv4 básico</td><td>✅ IPv4+IPv6 completo</td></tr>
+              <tr><td>Subnetting</td><td>✅ /24 a /30</td><td>✅ Todos os cenários + VLSM</td></tr>
+              <tr><td>Cisco IOS básico</td><td>✅ Configuração inicial</td><td>✅ 50+ labs reais</td></tr>
+              <tr><td>VLANs &amp; Trunking</td><td>❌</td><td>✅ 8 aulas + labs</td></tr>
+              <tr><td>Routing (OSPF, EIGRP)</td><td>❌</td><td>✅ 12 aulas + labs</td></tr>
+              <tr><td>Segurança &amp; ACLs</td><td>❌</td><td>✅ 6 aulas + labs</td></tr>
+              <tr><td>NAT, DHCP, DNS</td><td>❌</td><td>✅ 5 aulas + labs</td></tr>
+              <tr><td>Wireless &amp; WAN</td><td>❌</td><td>✅ 6 aulas + labs</td></tr>
+              <tr><td>Simulados Pearson VUE</td><td>❌</td><td>✅ 6 simulados completos</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL CTA -->
+<div class="modal-ov" id="ctaModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+    <div class="modal-icon">🚀</div>
+    <div class="modal-title">Pronto para o<br>CCNA completo?</div>
+    <p class="modal-sub">Tens a base — agora é hora de ir mais fundo. O curso completo da Santinfortec Academy tem tudo o que precisas para passar no exame à primeira tentativa.</p>
+    <div class="modal-feats">
+      <div class="modal-feat">120+ horas de conteúdo HD</div>
+      <div class="modal-feat">50+ Labs em Packet Tracer</div>
+      <div class="modal-feat">Hardware Cisco real</div>
+      <div class="modal-feat">6 simulados completos</div>
+      <div class="modal-feat">Discord com instrutor</div>
+      <div class="modal-feat">Acesso vitalício</div>
+      <div class="modal-feat">Garantia de 30 dias</div>
+      <div class="modal-feat">100 % em PT-PT</div>
+    </div>
+    <a href="https://hotmart.com/SEU-LINK-AQUI" target="_blank" class="modal-cta">Inscrever agora na Hotmart →</a>
+    <p class="modal-nota">✓ Garantia de 30 dias &nbsp;·&nbsp; ✓ Pagamento seguro &nbsp;·&nbsp; ✓ Factura disponível</p>
+  </div>
+</div>
+
+<script>
+// ── ESTADO ──
+const state = {
+  current: 0,
+  completed: new Set(),
+  total: 5,
+};
+
+const feedbacks = {
+  'quiz-1': { ok:'Correcto! O router é o dispositivo da Camada 3 responsável por interligar redes diferentes e encaminhar pacotes entre elas. O switch opera na Camada 2 dentro da mesma rede.', nok:'Não é bem isso. O switch opera dentro da mesma rede (Camada 2). O hub reencaminha para todos os portos. O AP fornece Wi-Fi. É o Router que liga redes distintas.' },
+  'quiz-2': { ok:'Correcto! UDP é utilizado em VoIP porque tem menos overhead — não há confirmações (ACK) nem retransmissões. Um pequeno atraso numa chamada de voz é aceitável; já um atraso causado por retransmissões TCP prejudicaria mais a experiência.', nok:'Não. Para VoIP, a velocidade é prioritária. O TCP, apesar de fiável, tem overhead de confirmações que causaria latência inaceitável numa chamada de voz.' },
+  'quiz-3': { ok:'Correcto! O intervalo 172.16.0.0 – 172.31.255.255 é o bloco privado de Classe B definido pela RFC 1918. O endereço 172.20.5.1 está dentro deste intervalo.', nok:'Não está certo. Os endereços privados são: 10.0.0.0/8 (Classe A), 172.16.0.0–172.31.255.255 (Classe B), e 192.168.0.0/16 (Classe C). O 172.20.5.1 pertence à Classe B.' },
+  'quiz-4': { ok:'Correcto! Com /28 tens 4 bits de host. 2⁴ = 16 endereços totais, mas subtrai 2 (rede e broadcast): 16 - 2 = 14 hosts utilizáveis.', nok:'Atenção à fórmula: hosts = 2ʰ - 2. Para /28, os bits de host são 32-28 = 4. Logo: 2⁴ - 2 = 14 hosts.' },
+  'quiz-5': { ok:'Correcto! Tanto "copy running-config startup-config" como "write memory" (ou simplesmente "wr") funcionam e fazem exactamente o mesmo — guardam a running-config na NVRAM como startup-config.', nok:'Atenção: tanto "copy running-config startup-config" como "write memory" (wr) são aceites pelo IOS. A opção D também estaria correcta. Para o exame CCNA, o comando completo é o mais comum nas questões.' },
+};
+
+// ── NAVEGAÇÃO ──
+function goWelcome() {
+  document.querySelectorAll('.lesson').forEach(l => l.classList.remove('active-lesson'));
+  document.getElementById('welcome').style.display = 'flex';
+  document.getElementById('cert-screen').style.display = 'none';
+  state.current = 0;
+  updateNav();
+  closeSidebar();
+  window.scrollTo(0,0);
+}
+
+function goLesson(n) {
+  document.getElementById('welcome').style.display = 'none';
+  document.querySelectorAll('.lesson').forEach(l => l.classList.remove('active-lesson'));
+  const el = document.getElementById('lesson-'+n);
+  if (el) el.classList.add('active-lesson');
+  if (n === 6) {
+    document.getElementById('cert-screen').style.display = 'block';
+    document.getElementById('certDate').textContent = new Date().toLocaleDateString('pt-PT',{year:'numeric',month:'long',day:'numeric'});
+  }
+  state.current = n;
+  updateNav();
+  closeSidebar();
+  window.scrollTo(0,0);
+}
+
+function completeAndNext(done, next) {
+  state.completed.add(done);
+  updateProgress();
+  updateNav();
+  goLesson(next);
+  if (done === 5) setTimeout(() => abrirModal(), 3000);
+}
+
+function updateNav() {
+  for (let i = 0; i <= 6; i++) {
+    const el = document.getElementById('nav-'+i);
+    const ic = document.getElementById('ic-'+i);
+    if (!el) continue;
+    el.classList.remove('active','done');
+    if (i === state.current) el.classList.add('active');
+    else if (state.completed.has(i)) { el.classList.add('done'); if(ic && i > 0 && i < 6) ic.innerHTML='✓'; }
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((state.completed.size / state.total) * 100);
+  document.getElementById('progBar').style.width = pct + '%';
+  document.getElementById('progTxt').textContent = state.completed.size;
+}
+
+// ── QUIZ ──
+function selectOpt(el, quizId) {
+  const box = document.getElementById(quizId);
+  if (box.dataset.answered) return;
+  box.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('btn-'+quizId).disabled = false;
+}
+
+function confirmQuiz(quizId, lessonN) {
+  const box = document.getElementById(quizId);
+  if (box.dataset.answered) return;
+  box.dataset.answered = '1';
+  const selected = box.querySelector('.quiz-opt.selected');
+  const isCorrect = selected && selected.dataset.correct === 'true';
+  box.querySelectorAll('.quiz-opt').forEach(o => {
+    o.classList.add('disabled');
+    o.onclick = null;
+    if (o.dataset.correct === 'true') o.classList.add('correct');
+  });
+  if (selected && !isCorrect) selected.classList.add('wrong');
+  document.getElementById('btn-'+quizId).disabled = true;
+  const fb = document.getElementById('fb-'+quizId);
+  fb.classList.add('show', isCorrect ? 'ok' : 'nok');
+  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + (feedbacks[quizId][isCorrect ? 'ok' : 'nok']);
+}
+
+// ── CALCULADORA IP ──
+function calcIP() {
+  const ipStr   = document.getElementById('calc-ip').value.trim();
+  const maskStr = document.getElementById('calc-mask').value.trim();
+  const res     = document.getElementById('calc-result');
+  const ipParts = ipStr.split('.').map(Number);
+  const mParts  = maskStr.split('.').map(Number);
+  if (ipParts.length !== 4 || mParts.length !== 4 ||
+      ipParts.some(x=>isNaN(x)||x<0||x>255) ||
+      mParts.some(x=>isNaN(x)||x<0||x>255)) {
+    res.classList.add('show');
+    res.innerHTML = '<span style="color:var(--re)">Endereço IP ou máscara inválidos. Usa o formato: 192.168.1.10 e 255.255.255.0</span>';
+    return;
+  }
+  const network  = ipParts.map((o,i)=>o & mParts[i]);
+  const wildcard = mParts.map(o=>(~o)&255);
+  const bcast    = network.map((o,i)=>o | wildcard[i]);
+  const firstH   = [...network]; firstH[3]++;
+  const lastH    = [...bcast];   lastH[3]--;
+  const hostBits = wildcard.reduce((a,o)=>a+popcount(o),0);
+  const hosts    = hostBits > 1 ? Math.pow(2,hostBits)-2 : 0;
+  const cidr     = 32 - hostBits;
+  const toOctet  = a => a.join('.');
+  const toBin    = a => a.map(o=>o.toString(2).padStart(8,'0')).join('.');
+  res.classList.add('show');
+  res.innerHTML = `
+    <div><span class="rl">Endereço IP</span><span class="rv">${toOctet(ipParts)}</span></div>
+    <div><span class="rl">Máscara</span><span class="rv">${toOctet(mParts)} (/${cidr})</span></div>
+    <div><span class="rl">Endereço de rede</span><span class="rv">${toOctet(network)}</span></div>
+    <div><span class="rl">Broadcast</span><span class="rv">${toOctet(bcast)}</span></div>
+    <div><span class="rl">Primeiro host</span><span class="rv">${toOctet(firstH)}</span></div>
+    <div><span class="rl">Último host</span><span class="rv">${toOctet(lastH)}</span></div>
+    <div><span class="rl">Hosts utilizáveis</span><span class="rv">${hosts.toLocaleString('pt-PT')}</span></div>
+    <div><span class="rl">Wildcard mask</span><span class="rv">${toOctet(wildcard)}</span></div>
+    <div style="margin-top:.5rem;font-size:.72rem;color:var(--wh40)">${toOctet(ipParts)} em binário:<br>${toBin(ipParts)}</div>`;
+}
+function popcount(n){let c=0;while(n){c+=n&1;n>>>=1}return c}
+
+// ── COPIAR CÓDIGO ──
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(()=>{
+    btn.textContent='Copiado!';setTimeout(()=>{btn.textContent='Copiar'},2000);
+  });
+}
+
+// ── MODAL ──
+function abrirModal() { document.getElementById('ctaModal').classList.add('open'); document.body.style.overflow='hidden'; }
+function fecharModal() { document.getElementById('ctaModal').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('ctaModal').addEventListener('click', e=>{ if(e.target===document.getElementById('ctaModal')) fecharModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') fecharModal(); });
+
+// ── MOBILE SIDEBAR ──
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); }
+
+// ── IMPRIMIR CERTIFICADO ──
+function imprimirCert() { window.print(); }
+
+// ── INIT ──
+document.getElementById('certDate').textContent = new Date().toLocaleDateString('pt-PT',{year:'numeric',month:'long',day:'numeric'});
+</script>
+</body>
+</html>
